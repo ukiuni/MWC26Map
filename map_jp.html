@@ -89,6 +89,26 @@
     .desc { max-width: 180px; font-size: 0.78em; }
     footer { padding: 12px; font-size: 0.78em; }
   }
+  /* Additional responsive rules: stack Stand番号 / 社名 / 国 vertically
+     to avoid horizontal scrolling on small screens. This visual grouping
+     uses nth-child selectors so we don't need to modify the large table HTML. */
+  @media (max-width: 600px) {
+    .table-wrap { overflow-x: hidden; }
+    table { display: block; width: 100%; }
+    thead { display: none; }
+    tbody { display: block; }
+    tbody tr { display: block; margin: 8px 0; padding: 10px; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    tbody tr td { display: block; padding: 6px 10px; border-bottom: none; }
+    /* visually group first 3 columns into a stacked meta area */
+    tbody tr td:nth-child(1),
+    tbody tr td:nth-child(2),
+    tbody tr td:nth-child(3) {
+      background: #f3fbff; border-radius: 6px; padding: 8px; margin-bottom: 6px; display: block;
+    }
+    .stand-num { white-space: normal; display: block; margin-bottom: 4px; }
+    .desc { max-width: 100%; }
+    .hall-header { padding: 8px 10px; }
+  }
   @media (max-width: 380px) {
     header h1 { font-size: 1em; }
     .stats { gap: 4px; }
@@ -112,7 +132,7 @@
 
 <!-- Map -->
 <div class="map-section">
-  <h2>🗺️ Interactive Floorplan Map</h2>
+  <h2>🗺️ Interactive Floorplan Map - 非公式</h2>
   <div class="map-placeholder">
     <div class="map-icon">🏟️</div>
     <p>フラアバルセロナ会場マップ (MapsIndoors)</p>
